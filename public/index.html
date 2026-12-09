@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stranger Chat</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- Landing View -->
+    <section id="landing-view" class="view card" aria-label="Start chat">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">💬</div>
+        <h1>Stranger Chat</h1>
+        <p class="subtitle">Select your country and connect with someone new in real time.</p>
+      </div>
+
+      <form id="start-form" class="start-form">
+        <label for="country-select" class="field-label">Your Country</label>
+        <select id="country-select" class="select-input" required>
+          <option value="" disabled selected>Select your country...</option>
+        </select>
+        <label class="checkbox-row">
+          <input id="age-agree" type="checkbox" required />
+          <span>I am 18 or older and agree to the rules</span>
+        </label>
+        <button id="start-btn" type="submit" class="btn btn-primary" disabled>
+          Start Chat
+        </button>
+      </form>
+    </section>
+
+    <!-- Waiting View -->
+    <section id="waiting-view" class="view card hidden" aria-label="Finding a stranger">
+      <div class="waiting-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Looking for a stranger...</h2>
+        <p id="waiting-hint" class="subtitle"></p>
+        <button id="cancel-wait-btn" type="button" class="btn btn-secondary">
+          Cancel
+        </button>
+      </div>
+    </section>
+
+    <!-- Chat View -->
+    <section id="chat-view" class="view chat-shell hidden" aria-label="Chat room">
+      <header class="chat-header">
+        <div class="partner-info">
+          <span id="status-dot" class="status-dot connected" aria-hidden="true"></span>
+          <div>
+            <div class="partner-label">Stranger's Country</div>
+            <div id="partner-country" class="partner-country">—</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="report-btn" type="button" class="btn btn-warning btn-sm">
+            Report
+          </button>
+          <button id="block-btn" type="button" class="btn btn-secondary btn-sm">
+            Block
+          </button>
+          <button id="next-btn" type="button" class="btn btn-next">
+            Next
+          </button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+      <div id="stranger-left-bar" class="stranger-left-bar hidden">
+        <span class="stranger-left-text">Stranger left</span>
+        <div class="stranger-left-actions">
+          <button id="find-new-btn" type="button" class="btn btn-primary btn-sm">
+            Find New Stranger
+          </button>
+          <button id="change-country-btn" type="button" class="btn btn-secondary btn-sm">
+            Change Country
+          </button>
+        </div>
+      </div>
+
+      <form id="message-form" class="chat-input-bar">
+        <input
+          id="message-input"
+          type="text"
+          class="text-input"
+          placeholder="Type a message..."
+          autocomplete="off"
+          maxlength="500"
+          aria-label="Message"
+        />
+        <button id="send-btn" type="submit" class="btn btn-primary">
+          Send
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
